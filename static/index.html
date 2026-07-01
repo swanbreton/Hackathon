@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechCorp AI Chat - Phi-3.5-Financial</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TechCorp Industries</p>
+        <h1>Interface chat Phi-3.5-Financial</h1>
+        <p class="subtitle">Assistant finance/business connecté au serveur d'inférence de l'équipe INFRA.</p>
+      </div>
+      <div class="status-card">
+        <span id="status-dot" class="dot"></span>
+        <div>
+          <strong id="status-label">Vérification...</strong>
+          <p id="status-detail">Connexion au backend en cours</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-card">
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="message assistant">
+          <div class="avatar">AI</div>
+          <div class="bubble">
+            Bonjour, je suis l'assistant Phi-3.5-Financial. Pose une question finance, business, budget ou investissement pour tester le modèle.
+          </div>
+        </article>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <textarea id="message-input" rows="2" maxlength="4000" placeholder="Exemple : Explique la différence entre marge brute et marge nette..." required></textarea>
+        <button id="send-button" type="submit">Envoyer</button>
+      </form>
+
+      <details class="settings">
+        <summary>Paramètres d'inférence</summary>
+        <label>Température <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.7" /></label>
+        <label>Top-p <input id="top-p" type="number" min="0" max="1" step="0.05" value="0.9" /></label>
+        <label>Max tokens <input id="max-tokens" type="number" min="32" max="2048" step="32" value="512" /></label>
+      </details>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
